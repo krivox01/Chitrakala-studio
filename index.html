@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chitrakala Studio – Creative Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E63946;
+    --blue: #457B9D;
+    --bg: #F1FAEE;
+    --dark: #1D3557;
+    --accent: #A8DADC;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --light-gray: #e8f0ee;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'DM Serif Display', serif; }
+
+  img { max-width: 100%; display: block; }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(241, 250, 238, 0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(69, 123, 157, 0.12);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 30px rgba(29,53,87,0.1); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo-mark {
+    width: 38px; height: 38px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-mark svg { width: 20px; height: 20px; fill: white; }
+  .nav-logo-text { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--dark); }
+  .nav-logo-text span { color: var(--red); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.9rem; font-weight: 500; color: var(--dark);
+    position: relative; transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 2px; background: var(--red);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--red); color: white;
+    padding: 0.55rem 1.3rem; border-radius: 50px;
+    font-size: 0.875rem; font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: #c1121f; transform: translateY(-1px); }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px;
+  }
+  .hamburger span {
+    width: 26px; height: 2px; background: var(--dark);
+    border-radius: 2px; transition: all 0.3s;
+    display: block;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none; position: fixed; top: 0; right: 0; bottom: 0;
+    width: min(320px, 85vw);
+    background: var(--dark); z-index: 999;
+    padding: 5rem 2.5rem 2.5rem;
+    flex-direction: column; gap: 0;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu-links { list-style: none; display: flex; flex-direction: column; gap: 0; }
+  .mobile-menu-links li { border-bottom: 1px solid rgba(168,218,220,0.15); }
+  .mobile-menu-links a {
+    display: block; padding: 1.1rem 0;
+    font-size: 1.1rem; font-weight: 500; color: var(--accent);
+    transition: color 0.2s, padding-left 0.2s;
+  }
+  .mobile-menu-links a:hover { color: white; padding-left: 8px; }
+  .mobile-menu-cta {
+    margin-top: 2rem; background: var(--red); color: white;
+    padding: 0.9rem 1.5rem; border-radius: 50px; text-align: center;
+    font-weight: 600; font-size: 1rem;
+    transition: background 0.3s;
+  }
+  .mobile-menu-cta:hover { background: #c1121f; }
+  .mobile-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 998;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .mobile-overlay.open { opacity: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1800&q=80');
+    background-size: cover; background-position: center;
+    transform: scale(1.05);
+    animation: zoomOut 8s ease-out forwards;
+  }
+  @keyframes zoomOut { to { transform: scale(1); } }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(29,53,87,0.82) 50%, rgba(29,53,87,0.3));
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 5%; max-width: 680px;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--red); color: white;
+    padding: 0.3rem 1rem; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.6s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+    color: white; line-height: 1.15;
+    margin-bottom: 1.2rem;
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+  .hero-title em { color: var(--accent); font-style: italic; }
+  .hero-sub {
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    color: rgba(255,255,255,0.82); line-height: 1.7;
+    margin-bottom: 2.5rem;
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+  .btn-primary {
+    background: var(--red); color: white;
+    padding: 0.85rem 2rem; border-radius: 50px;
+    font-size: 0.95rem; font-weight: 600;
+    transition: all 0.3s; border: 2px solid var(--red);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: #c1121f; border-color: #c1121f; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(230,57,70,0.4); }
+  .btn-outline {
+    background: transparent; color: white;
+    padding: 0.85rem 2rem; border-radius: 50px;
+    font-size: 0.95rem; font-weight: 600;
+    border: 2px solid rgba(255,255,255,0.6);
+    transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { background: white; color: var(--dark); border-color: white; transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: rgba(255,255,255,0.6); font-size: 0.75rem; letter-spacing: 0.1em;
+    animation: bounce 2s infinite 2s;
+    opacity: 0; animation: fadeIn 1s ease 1.5s forwards, bounce 2s ease 2.5s infinite;
+  }
+  .hero-scroll span { width: 1.5px; height: 40px; background: rgba(255,255,255,0.4); display: block; }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0; transform: translateX(-40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0; transform: translateX(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 5%; }
+  .section-label {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--dark); line-height: 1.2; margin-bottom: 1.2rem;
+  }
+  .section-sub {
+    font-size: 1.05rem; color: var(--gray); line-height: 1.75;
+    max-width: 560px;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: white; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center; max-width: 1200px; margin: 0 auto;
+  }
+  .about-images {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; position: relative;
+  }
+  .about-img-main {
+    grid-column: 1 / -1; height: 300px; border-radius: 16px; overflow: hidden;
+  }
+  .about-img-main img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .about-img-main:hover img { transform: scale(1.05); }
+  .about-img-sm { height: 180px; border-radius: 12px; overflow: hidden; }
+  .about-img-sm img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .about-img-sm:hover img { transform: scale(1.05); }
+  .about-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--red); color: white;
+    width: 110px; height: 110px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+  }
+  .about-badge .num { font-size: 2rem; line-height: 1; }
+  .about-badge .txt { font-size: 0.7rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; opacity: 0.9; text-align: center; }
+  .about-stats {
+    display: flex; gap: 2.5rem; margin-top: 2rem; flex-wrap: wrap;
+  }
+  .stat-item .num { font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: var(--red); }
+  .stat-item .lbl { font-size: 0.85rem; color: var(--gray); font-weight: 500; }
+
+  /* ── SERVICES ── */
+  .services { background: var(--bg); }
+  .services-header { text-align: center; margin-bottom: 3.5rem; }
+  .services-header .section-sub { margin: 0 auto; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+  }
+  .service-card {
+    background: white; border-radius: 20px;
+    overflow: hidden; transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(69,123,157,0.1);
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(29,53,87,0.12); }
+  .service-img { height: 220px; overflow: hidden; }
+  .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .service-card:hover .service-img img { transform: scale(1.08); }
+  .service-body { padding: 1.5rem; }
+  .service-icon {
+    width: 44px; height: 44px; background: #fde8ea; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;
+  }
+  .service-icon svg { width: 22px; height: 22px; fill: var(--red); }
+  .service-body h3 { font-family: 'DM Serif Display', serif; font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--dark); }
+  .service-body p { font-size: 0.9rem; color: var(--gray); line-height: 1.65; }
+
+  /* ── PORTFOLIO ── */
+  .portfolio { background: white; }
+  .portfolio-header { text-align: center; margin-bottom: 2.5rem; }
+  .portfolio-filters {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem;
+    margin-bottom: 2.5rem;
+  }
+  .filter-btn {
+    padding: 0.5rem 1.3rem; border-radius: 50px; border: 2px solid var(--accent);
+    background: transparent; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 600; color: var(--dark); cursor: pointer;
+    transition: all 0.25s;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--red); color: white; border-color: var(--red); }
+  .gallery-grid {
+    columns: 3; gap: 1rem; max-width: 1200px; margin: 0 auto;
+  }
+  .gallery-item {
+    break-inside: avoid; margin-bottom: 1rem;
+    border-radius: 12px; overflow: hidden; cursor: pointer;
+    position: relative; transition: transform 0.3s;
+  }
+  .gallery-item:hover { transform: scale(1.02); }
+  .gallery-item img { width: 100%; display: block; transition: transform 0.5s; }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-overlay {
+    position: absolute; inset: 0; background: rgba(29,53,87,0.5);
+    opacity: 0; transition: opacity 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay svg { width: 36px; height: 36px; fill: white; }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.95);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .lightbox.open { opacity: 1; pointer-events: all; }
+  .lightbox img {
+    max-height: 90vh; max-width: 90vw;
+    border-radius: 8px; object-fit: contain;
+  }
+  .lb-close {
+    position: absolute; top: 1.5rem; right: 2rem;
+    color: white; font-size: 2rem; cursor: pointer; line-height: 1;
+    transition: color 0.2s;
+  }
+  .lb-close:hover { color: var(--red); }
+  .lb-prev, .lb-next {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(255,255,255,0.15); border: none; cursor: pointer;
+    width: 50px; height: 50px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .lb-prev { left: 1.5rem; }
+  .lb-next { right: 1.5rem; }
+  .lb-prev:hover, .lb-next:hover { background: var(--red); }
+  .lb-prev svg, .lb-next svg { width: 20px; height: 20px; fill: white; }
+
+  /* ── WHY US ── */
+  .why { background: var(--dark); }
+  .why-inner { max-width: 1200px; margin: 0 auto; }
+  .why-header { margin-bottom: 3.5rem; }
+  .why-header .section-title { color: white; }
+  .why-header .section-sub { color: rgba(255,255,255,0.65); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem;
+  }
+  .why-card {
+    background: rgba(168,218,220,0.08);
+    border: 1px solid rgba(168,218,220,0.2);
+    border-radius: 16px; padding: 2rem;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .why-card:hover { background: rgba(168,218,220,0.15); transform: translateY(-4px); }
+  .why-card .icon {
+    width: 52px; height: 52px; background: var(--red); border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem;
+  }
+  .why-card .icon svg { width: 26px; height: 26px; fill: white; }
+  .why-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: white; margin-bottom: 0.6rem; }
+  .why-card p { font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.65; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--bg); }
+  .test-header { text-align: center; margin-bottom: 3.5rem; }
+  .test-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .test-card {
+    background: white; border-radius: 20px; padding: 2rem;
+    border: 1px solid rgba(69,123,157,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .test-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(29,53,87,0.1); }
+  .test-quote {
+    font-size: 3rem; color: var(--accent); font-family: Georgia, serif;
+    line-height: 1; margin-bottom: 0.8rem; opacity: 0.5;
+  }
+  .test-text { font-size: 0.95rem; color: var(--gray); line-height: 1.75; margin-bottom: 1.5rem; }
+  .test-author { display: flex; align-items: center; gap: 0.8rem; }
+  .test-avatar {
+    width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+  }
+  .test-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .test-name { font-weight: 700; font-size: 0.9rem; color: var(--dark); }
+  .test-role { font-size: 0.8rem; color: var(--gray); }
+  .stars { color: #f59e0b; font-size: 0.85rem; margin-bottom: 0.8rem; }
+
+  /* ── CONTACT ── */
+  .contact { background: white; }
+  .contact-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start;
+  }
+  .contact-info .section-sub { margin-bottom: 2rem; }
+  .contact-detail {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem;
+  }
+  .contact-detail .ic {
+    width: 46px; height: 46px; background: #fde8ea; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-detail .ic svg { width: 22px; height: 22px; fill: var(--red); }
+  .contact-detail .cd-text .lbl { font-size: 0.8rem; color: var(--gray); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-detail .cd-text .val { font-size: 1rem; font-weight: 600; color: var(--dark); }
+  .map-wrap {
+    margin-top: 2rem; border-radius: 16px; overflow: hidden; height: 200px;
+    border: 1px solid rgba(69,123,157,0.15);
+  }
+  .map-wrap iframe { width: 100%; height: 100%; border: none; }
+
+  .contact-form-wrap {
+    background: var(--bg); border-radius: 24px; padding: 2.5rem;
+    border: 1px solid rgba(69,123,157,0.1);
+  }
+  .contact-form-wrap h3 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: var(--dark); margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { font-size: 0.8rem; font-weight: 600; color: var(--dark); display: block; margin-bottom: 0.4rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  input, select, textarea {
+    width: 100%; padding: 0.8rem 1rem;
+    border: 1.5px solid rgba(69,123,157,0.2);
+    border-radius: 10px; background: white;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; color: var(--dark);
+    transition: border-color 0.25s, box-shadow 0.25s; outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(69,123,157,0.12);
+  }
+  textarea { resize: vertical; min-height: 100px; }
+  .submit-btn {
+    width: 100%; background: var(--red); color: white;
+    padding: 0.95rem; border-radius: 50px; border: none;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .submit-btn:hover { background: #c1121f; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(230,57,70,0.35); }
+  .submit-btn svg { width: 20px; height: 20px; fill: white; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: white; text-align: center;
+    padding: 3rem 5%;
+  }
+  footer .logo { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 0.8rem; }
+  footer .logo span { color: var(--red); }
+  footer p { color: rgba(255,255,255,0.5); font-size: 0.875rem; }
+  .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin: 1.2rem 0; }
+  .footer-links a { color: var(--accent); font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .footer-links a:hover { color: white; }
+  .social-links { display: flex; justify-content: center; gap: 1rem; margin: 1.2rem 0; }
+  .social-links a {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(168,218,220,0.3);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+  }
+  .social-links a:hover { background: var(--red); border-color: var(--red); }
+  .social-links a svg { width: 18px; height: 18px; fill: white; }
+
+  /* ── FLOATING WA BUTTON ── */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 900;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25d366; color: white;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: pulse-wa 2.5s ease infinite 3s;
+  }
+  .wa-float:hover { transform: scale(1.12); box-shadow: 0 8px 30px rgba(37,211,102,0.6); }
+  .wa-float svg { width: 30px; height: 30px; fill: white; }
+  @keyframes pulse-wa {
+    0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 4px 30px rgba(37,211,102,0.8), 0 0 0 10px rgba(37,211,102,0.1); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .gallery-grid { columns: 2; }
+    nav .nav-links, nav .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+    .mobile-overlay { display: block; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 4rem 5%; }
+    .gallery-grid { columns: 1; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-badge { display: none; }
+    .hero-btns { flex-direction: column; align-items: flex-start; }
+    .hero-btns .btn-primary, .hero-btns .btn-outline { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+    </div>
+    <span class="nav-logo-text">Chitrakala <span>Studio</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/917220005599" target="_blank" class="nav-cta">Book Now</a>
+  <div class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <ul class="mobile-menu-links">
+    <li><a href="#about" class="mob-link">About</a></li>
+    <li><a href="#services" class="mob-link">Services</a></li>
+    <li><a href="#portfolio" class="mob-link">Portfolio</a></li>
+    <li><a href="#testimonials" class="mob-link">Reviews</a></li>
+    <li><a href="#contact" class="mob-link">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/917220005599" target="_blank" class="mobile-menu-cta">📲 Book on WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">📸 Professional Photography Studio</div>
+    <h1 class="hero-title">Creative Photography by <em>Chitrakala</em> Studio</h1>
+    <p class="hero-sub">Capturing moments with creativity, passion and professional artistry. Every frame tells your story beautifully.</p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-primary">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:white"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        View Portfolio
+      </a>
+      <a href="https://wa.me/917220005599" target="_blank" class="btn-outline">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Book on WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">SCROLL<span></span></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-images reveal-left">
+      <div class="about-img-main">
+        <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80" alt="Wedding photography" loading="lazy">
+      </div>
+      <div class="about-img-sm">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80" alt="Couple portrait" loading="lazy">
+      </div>
+      <div class="about-img-sm">
+        <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=400&q=80" alt="Event photography" loading="lazy">
+      </div>
+      <div class="about-badge">
+        <span class="num">8+</span>
+        <span class="txt">Years of Excellence</span>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">Where Every Moment Becomes Art</h2>
+      <p class="section-sub">At Chitrakala Studio, we believe that photography is more than just clicking a shutter — it's about feeling, connection, and storytelling. Founded with a deep passion for the art of visual narration, we have spent over eight years perfecting the craft of capturing life's most precious moments.</p>
+      <p class="section-sub" style="margin-top:1rem;">From the joy of weddings to the intimacy of portraits, every session at Chitrakala is a collaborative journey. We bring professional-grade equipment, a creative eye, and a warm approach that makes our clients feel completely at ease in front of the lens.</p>
+      <div class="about-stats">
+        <div class="stat-item"><div class="num">1200+</div><div class="lbl">Happy Couples</div></div>
+        <div class="stat-item"><div class="num">500+</div><div class="lbl">Events Covered</div></div>
+        <div class="stat-item"><div class="num">50K+</div><div class="lbl">Photos Delivered</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <span class="section-label">What We Offer</span>
+    <h2 class="section-title">Our Photography Services</h2>
+    <p class="section-sub">From intimate portraits to grand celebrations, we offer a comprehensive range of professional photography services tailored to your needs.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80" alt="Wedding Photography" loading="lazy">
+      </div>
+      <div class="service-body">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 21.7C5.5 17.8 2 13.2 2 9c0-4.4 4.5-7 10-7s10 2.6 10 7c0 4.2-3.5 8.8-10 12.7z"/></svg></div>
+        <h3>Wedding Photography</h3>
+        <p>Full-day wedding coverage capturing every emotion, ritual, and precious moment of your special day with artistic flair.</p>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80" alt="Pre-Wedding Photography" loading="lazy">
+      </div>
+      <div class="service-body">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
+        <h3>Pre-Wedding Photography</h3>
+        <p>Romantic outdoor sessions and storytelling shoots that celebrate your love story before the big day.</p>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="Event Photography" loading="lazy">
+      </div>
+      <div class="service-body">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+        <h3>Event Photography</h3>
+        <p>Birthdays, corporate events, family functions and cultural celebrations — captured with energy and detail.</p>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80" alt="Portrait Photography" loading="lazy">
+      </div>
+      <div class="service-body">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+        <h3>Portrait Photography</h3>
+        <p>Professional headshots, maternity portraits, children and family portraits with natural and studio lighting.</p>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&q=80" alt="Studio Photoshoots" loading="lazy">
+      </div>
+      <div class="service-body">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg></div>
+        <h3>Studio Photoshoots</h3>
+        <p>Fully equipped studio with professional lighting, backdrops and props for creative and commercial shoots.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-header reveal">
+    <span class="section-label">Our Work</span>
+    <h2 class="section-title">Photography Portfolio</h2>
+    <p class="section-sub" style="margin:0 auto">Browse through our curated collection of work spanning weddings, events, portraits and much more.</p>
+  </div>
+  <div class="portfolio-filters reveal">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="wedding">Wedding</button>
+    <button class="filter-btn" data-filter="prewedding">Pre-Wedding</button>
+    <button class="filter-btn" data-filter="events">Events</button>
+    <button class="filter-btn" data-filter="portraits">Portraits</button>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- Images will be rendered by JS -->
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <span class="lb-close" id="lbClose">&times;</span>
+  <button class="lb-prev" id="lbPrev"><svg viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg></button>
+  <img src="" alt="" id="lbImg">
+  <button class="lb-next" id="lbNext"><svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></button>
+</div>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+  <div class="why-inner">
+    <div class="why-header reveal">
+      <span class="section-label" style="color:var(--accent)">Why Chitrakala</span>
+      <h2 class="section-title">Why Clients Choose Us</h2>
+      <p class="section-sub">We combine technical excellence with artistic vision to deliver photography that exceeds expectations.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
+        <h3>Professional Equipment</h3>
+        <p>We use Sony & Canon full-frame cameras with premium lenses, drones and studio lighting for stunning results.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM9.5 16.5v-9l7 4.5-7 4.5z"/></svg></div>
+        <h3>Creative Style</h3>
+        <p>A unique blend of candid, documentary and fine-art photography styles tailored to your personality and vision.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg></div>
+        <h3>High Quality Editing</h3>
+        <p>Expert post-processing with color grading, retouching and cinematic touches that make every image shine.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23z"/></svg></div>
+        <h3>Fast Delivery</h3>
+        <p>Receive your edited gallery within 7–14 days. Rush delivery available for urgent requirements.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></div>
+        <h3>Personalised Approach</h3>
+        <p>We listen, understand and craft a tailored experience that reflects your unique story and style.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+        <h3>Trusted by Hundreds</h3>
+        <p>Over 1200 happy couples and families trust Chitrakala Studio with their most precious memories.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="test-header reveal">
+    <span class="section-label">Client Love</span>
+    <h2 class="section-title">What Our Clients Say</h2>
+    <p class="section-sub" style="margin:0 auto">Real stories from couples and families who trusted us with their special moments.</p>
+  </div>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="test-quote">"</div>
+      <p class="test-text">Chitrakala Studio truly captured the essence of our wedding day. Every candid moment, every smile — preserved beautifully. We couldn't have asked for a more professional and talented team. Our album is a treasure we'll cherish forever.</p>
+      <div class="test-author">
+        <div class="test-avatar"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=100&q=80" alt="Client"></div>
+        <div><div class="test-name">Priya & Arjun Sharma</div><div class="test-role">Wedding – November 2024</div></div>
+      </div>
+    </div>
+    <div class="test-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="test-quote">"</div>
+      <p class="test-text">Our pre-wedding shoot was an absolutely magical experience. They made us feel so comfortable and relaxed, the photos came out stunning. The team's creativity and eye for detail is truly exceptional. Highly recommend Chitrakala Studio!</p>
+      <div class="test-author">
+        <div class="test-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Client"></div>
+        <div><div class="test-name">Sneha Mehta</div><div class="test-role">Pre-Wedding – August 2024</div></div>
+      </div>
+    </div>
+    <div class="test-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="test-quote">"</div>
+      <p class="test-text">We booked Chitrakala for our daughter's birthday party and were blown away by the results. The photos and the energy they brought were phenomenal. Quick delivery, professional editing and wonderful communication throughout. 10/10!</p>
+      <div class="test-author">
+        <div class="test-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Client"></div>
+        <div><div class="test-name">Rakesh Patel</div><div class="test-role">Birthday Event – January 2025</div></div>
+      </div>
+    </div>
+    <div class="test-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="test-quote">"</div>
+      <p class="test-text">I needed professional headshots for my business portfolio and Chitrakala Studio delivered beyond expectations. The studio setup, lighting and the photographer's guidance were all top-notch. The final images look absolutely stunning!</p>
+      <div class="test-author">
+        <div class="test-avatar"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80" alt="Client"></div>
+        <div><div class="test-name">Kavya Reddy</div><div class="test-role">Studio Portrait – March 2025</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="reveal-left">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Let's Create Something Beautiful</h2>
+      <p class="section-sub">Ready to book a session or have questions? Reach out — we'd love to hear about your vision.</p>
+      <div class="contact-detail" style="margin-top:2rem">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+        <div class="cd-text">
+          <div class="lbl">Phone / WhatsApp</div>
+          <div class="val"><a href="tel:+917220005599" style="color:var(--dark)">+91 72200 05599</a></div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+        <div class="cd-text">
+          <div class="lbl">Google Business</div>
+          <div class="val"><a href="https://share.google/pQgeuarNWo8fgmSZq" target="_blank" style="color:var(--blue)">View on Google Maps</a></div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+        <div class="cd-text">
+          <div class="lbl">Working Hours</div>
+          <div class="val">Mon–Sun: 9 AM – 8 PM</div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d448193.9510273702!2d76.7793527!3d28.6273928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce5a43173357b%3A0x37ffce30c87cc03f!2sNew%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="contact-form-wrap">
+        <h3>Send an Enquiry via WhatsApp</h3>
+        <div class="form-group form-row">
+          <div>
+            <label for="fname">Your Name</label>
+            <input type="text" id="fname" placeholder="Rahul Sharma">
+          </div>
+          <div>
+            <label for="fphone">Phone Number</label>
+            <input type="tel" id="fphone" placeholder="+91 98765 43210">
+          </div>
+        </div>
+        <div class="form-group form-row">
+          <div>
+            <label for="fshoot">Type of Shoot</label>
+            <select id="fshoot">
+              <option value="">Select shoot type</option>
+              <option>Wedding Photography</option>
+              <option>Pre-Wedding Photography</option>
+              <option>Event Photography</option>
+              <option>Portrait Photography</option>
+              <option>Studio Photoshoot</option>
+            </select>
+          </div>
+          <div>
+            <label for="fdate">Event Date</label>
+            <input type="date" id="fdate">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fmsg">Message</label>
+          <textarea id="fmsg" placeholder="Tell us about your requirements, location, and any specific ideas you have in mind..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="sendWhatsApp()">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Send Message on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Chitrakala <span>Studio</span></div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="https://share.google/pQgeuarNWo8fgmSZq" target="_blank">Google Business</a>
+  </div>
+  <div class="social-links">
+    <a href="https://wa.me/917220005599" target="_blank" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+    <a href="tel:+917220005599" aria-label="Phone">
+      <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    </a>
+    <a href="https://share.google/pQgeuarNWo8fgmSZq" target="_blank" aria-label="Google">
+      <svg viewBox="0 0 24 24"><path d="M12.545 10.239v3.821h5.445c-.712 2.315-2.647 3.972-5.445 3.972a6.033 6.033 0 110-12.064 5.963 5.963 0 014.123 1.632l2.863-2.863C17.503 2.988 15.139 2 12.545 2 7.021 2 2.543 6.477 2.543 12s4.478 10 10.002 10c8.396 0 10.249-7.85 9.426-11.748l-9.426-.013z"/></svg>
+    </a>
+  </div>
+  <p>&copy; 2025 Chitrakala Studio. All rights reserved. | Crafted with ❤️ for photography</p>
+</footer>
+
+<!-- FLOATING WA BUTTON -->
+<a href="https://wa.me/917220005599" target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// ── GALLERY DATA ──
+const galleryImages = [
+  { src: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=700&q=80', cat: 'wedding', alt: 'Wedding Ceremony' },
+  { src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=700&q=80', cat: 'wedding', alt: 'Wedding Couple' },
+  { src: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700&q=80', cat: 'wedding', alt: 'Bridal Portrait' },
+  { src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700&q=80', cat: 'prewedding', alt: 'Pre-Wedding Shoot' },
+  { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=80', cat: 'prewedding', alt: 'Romantic Couple' },
+  { src: 'https://images.unsplash.com/photo-1549429082-5b0c8e3e81a3?w=700&q=80', cat: 'prewedding', alt: 'Outdoor Couple' },
+  { src: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&q=80', cat: 'events', alt: 'Corporate Event' },
+  { src: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=700&q=80', cat: 'events', alt: 'Music Event' },
+  { src: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700&q=80', cat: 'events', alt: 'Celebration' },
+  { src: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=700&q=80', cat: 'portraits', alt: 'Female Portrait' },
+  { src: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=700&q=80', cat: 'portraits', alt: 'Studio Portrait' },
+  { src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80', cat: 'portraits', alt: 'Male Portrait' },
+  { src: 'https://images.unsplash.com/photo-1595152772835-219674b2a163?w=700&q=80', cat: 'portraits', alt: 'Outdoor Portrait' },
+  { src: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=700&q=80', cat: 'wedding', alt: 'Wedding Celebration' },
+  { src: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&q=80', cat: 'events', alt: 'Birthday Event' },
+];
+
+let currentIndex = 0;
+let filteredImages = [...galleryImages];
+
+function renderGallery(filter = 'all') {
+  filteredImages = filter === 'all' ? galleryImages : galleryImages.filter(i => i.cat === filter);
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = filteredImages.map((img, idx) => `
+    <div class="gallery-item" data-index="${idx}" onclick="openLightbox(${idx})">
+      <img src="${img.src}" alt="${img.alt}" loading="lazy">
+      <div class="gallery-overlay">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGallery(btn.dataset.filter);
+  });
+});
+
+// Lightbox
+function openLightbox(idx) {
+  currentIndex = idx;
+  document.getElementById('lbImg').src = filteredImages[idx].src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+document.getElementById('lbClose').onclick = () => {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+};
+document.getElementById('lbPrev').onclick = () => {
+  currentIndex = (currentIndex - 1 + filteredImages.length) % filteredImages.length;
+  document.getElementById('lbImg').src = filteredImages[currentIndex].src;
+};
+document.getElementById('lbNext').onclick = () => {
+  currentIndex = (currentIndex + 1) % filteredImages.length;
+  document.getElementById('lbImg').src = filteredImages[currentIndex].src;
+};
+document.getElementById('lightbox').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('lightbox')) {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+document.addEventListener('keydown', (e) => {
+  const lb = document.getElementById('lightbox');
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  if (e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
+  if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
+});
+
+// WhatsApp form
+function sendWhatsApp() {
+  const name = document.getElementById('fname').value.trim() || 'Not provided';
+  const phone = document.getElementById('fphone').value.trim() || 'Not provided';
+  const shoot = document.getElementById('fshoot').value || 'Not selected';
+  const date = document.getElementById('fdate').value || 'Not specified';
+  const msg = document.getElementById('fmsg').value.trim() || 'No message';
+  const text = `New Inquiry from Chitrakala Studio Website\n\nName: ${name}\nPhone: ${phone}\nShoot Type: ${shoot}\nEvent Date: ${date}\nMessage: ${msg}`;
+  window.open(`https://wa.me/917220005599?text=${encodeURIComponent(text)}`, '_blank');
+}
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile nav
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const overlay = document.getElementById('mobileOverlay');
+
+function openMenu() {
+  hamburger.classList.add('open');
+  mobileMenu.classList.add('open');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+hamburger.addEventListener('click', () => mobileMenu.classList.contains('open') ? closeMenu() : openMenu());
+overlay.addEventListener('click', closeMenu);
+document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', closeMenu));
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// Init gallery
+renderGallery();
+</script>
+</body>
+</html>
